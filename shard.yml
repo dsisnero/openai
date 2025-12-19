@@ -1,0 +1,29 @@
+name: openai
+version: 0.1.0
+
+authors:
+  - Dominic Sisneros <dominic@sisneros.io>
+
+description: |
+  A comprehensive Crystal client for the OpenAI API, auto-generated from the official OpenAPI specification.
+  Supports all OpenAI API endpoints including chat completions, embeddings, image generation, audio processing,
+  and more. Includes provider extension system for OpenAI-compatible APIs like DeepSeek.
+
+crystal: '>= 1.18.2'
+
+license: MIT
+
+dependencies:
+  json-schema:
+    github: spider-gazelle/json-schema
+
+development_dependencies:
+  webmock:
+    github: manastech/webmock.cr
+    version: ~> 0.14.0
+
+targets:
+  list_models:
+    main: examples/list_models.cr
+  tool_calling_with_schema:
+    main: examples/tool_calling_with_schema.cr

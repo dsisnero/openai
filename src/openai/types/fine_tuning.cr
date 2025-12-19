@@ -1,0 +1,127 @@
+# FineTuning Types Reference
+# Auto-generated from OpenAPI spec v2.3.0
+# Generated at: 2025-12-15 19:39:23 UTC
+# DO NOT EDIT - Changes will be overwritten by build.cr
+
+# This file lists types in the fine_tuning category.
+# All types are defined in ../types.cr
+#
+# Types in this category:
+#   - CreateFineTuningCheckpointPermissionRequest
+#   - CreateFineTuningJobRequest
+#   - CreateFineTuningJobRequestHyperparameters
+#   - CreateFineTuningJobRequestHyperparametersBatchSize
+#   - CreateFineTuningJobRequestHyperparametersBatchSizeEnum1
+#   - CreateFineTuningJobRequestHyperparametersLearningRateMultiplier
+#   - CreateFineTuningJobRequestHyperparametersLearningRateMultiplierEnum1
+#   - CreateFineTuningJobRequestHyperparametersNEpochs
+#   - CreateFineTuningJobRequestHyperparametersNEpochsEnum1
+#   - CreateFineTuningJobRequestIntegrationsItem
+#   - CreateFineTuningJobRequestIntegrationsItemType
+#   - CreateFineTuningJobRequestIntegrationsItemTypeEnum1
+#   - CreateFineTuningJobRequestIntegrationsItemWandb
+#   - CreateFineTuningJobRequestModel
+#   - CreateFineTuningJobRequestModelEnum2
+#   - DeleteFineTuningCheckpointPermissionResponse
+#   - DeleteFineTuningCheckpointPermissionResponseObject
+#   - FineTuneDPOHyperparameters
+#   - FineTuneDPOHyperparametersBatchSize
+#   - FineTuneDPOHyperparametersBatchSizeEnum1
+#   - FineTuneDPOHyperparametersBeta
+#   - FineTuneDPOHyperparametersBetaEnum1
+#   - FineTuneDPOHyperparametersLearningRateMultiplier
+#   - FineTuneDPOHyperparametersLearningRateMultiplierEnum1
+#   - FineTuneDPOHyperparametersNEpochs
+#   - FineTuneDPOHyperparametersNEpochsEnum1
+#   - FineTuneDPOMethod
+#   - FineTuneMethod
+#   - FineTuneMethodType
+#   - FineTunePreferenceRequestInput
+#   - FineTunePreferenceRequestInputInput
+#   - FineTunePreferenceRequestInputInputMessagesItem
+#   - FineTunePreferenceRequestInputNonPreferredOutputItem
+#   - FineTunePreferenceRequestInputPreferredOutputItem
+#   - FineTuneReinforcementHyperparameters
+#   - FineTuneReinforcementHyperparametersBatchSize
+#   - FineTuneReinforcementHyperparametersBatchSizeEnum1
+#   - FineTuneReinforcementHyperparametersComputeMultiplier
+#   - FineTuneReinforcementHyperparametersComputeMultiplierEnum1
+#   - FineTuneReinforcementHyperparametersEvalInterval
+#   - FineTuneReinforcementHyperparametersEvalIntervalEnum1
+#   - FineTuneReinforcementHyperparametersEvalSamples
+#   - FineTuneReinforcementHyperparametersEvalSamplesEnum1
+#   - FineTuneReinforcementHyperparametersLearningRateMultiplier
+#   - FineTuneReinforcementHyperparametersLearningRateMultiplierEnum1
+#   - FineTuneReinforcementHyperparametersNEpochs
+#   - FineTuneReinforcementHyperparametersNEpochsEnum1
+#   - FineTuneReinforcementHyperparametersReasoningEffort
+#   - FineTuneReinforcementMethod
+#   - FineTuneReinforcementMethodGrader
+#   - FineTuneReinforcementRequestInput
+#   - FineTuneReinforcementRequestInputMessagesItem
+#   - FineTuneSupervisedHyperparameters
+#   - FineTuneSupervisedHyperparametersBatchSize
+#   - FineTuneSupervisedHyperparametersBatchSizeEnum1
+#   - FineTuneSupervisedHyperparametersLearningRateMultiplier
+#   - FineTuneSupervisedHyperparametersLearningRateMultiplierEnum1
+#   - FineTuneSupervisedHyperparametersNEpochs
+#   - FineTuneSupervisedHyperparametersNEpochsEnum1
+#   - FineTuneSupervisedMethod
+#   - FineTuningCheckpointPermission
+#   - FineTuningCheckpointPermissionObject
+#   - FineTuningIntegration
+#   - FineTuningIntegrationType
+#   - FineTuningIntegrationWandb
+#   - FineTuningIntegrationWandbEntity
+#   - FineTuningIntegrationWandbName
+#   - FineTuningJob
+#   - FineTuningJobCheckpoint
+#   - FineTuningJobCheckpointMetrics
+#   - FineTuningJobCheckpointObject
+#   - FineTuningJobError
+#   - FineTuningJobErrorVariant1
+#   - FineTuningJobErrorVariant1Param
+#   - FineTuningJobEstimatedFinish
+#   - FineTuningJobEvent
+#   - FineTuningJobEventLevel
+#   - FineTuningJobEventObject
+#   - FineTuningJobEventType
+#   - FineTuningJobFineTunedModel
+#   - FineTuningJobFinishedAt
+#   - FineTuningJobHyperparameters
+#   - FineTuningJobHyperparametersBatchSize
+#   - FineTuningJobHyperparametersLearningRateMultiplier
+#   - FineTuningJobHyperparametersLearningRateMultiplierEnum1
+#   - FineTuningJobHyperparametersNEpochs
+#   - FineTuningJobHyperparametersNEpochsEnum1
+#   - FineTuningJobIntegrations
+#   - FineTuningJobObject
+#   - FineTuningJobStatus
+#   - FineTuningJobTrainedTokens
+#   - FineTuningJobValidationFile
+#   - ListFineTuningCheckpointPermissionResponse
+#   - ListFineTuningCheckpointPermissionResponseFirstId
+#   - ListFineTuningCheckpointPermissionResponseLastId
+#   - ListFineTuningCheckpointPermissionResponseObject
+#   - ListFineTuningJobCheckpointsResponse
+#   - ListFineTuningJobCheckpointsResponseFirstId
+#   - ListFineTuningJobCheckpointsResponseLastId
+#   - ListFineTuningJobCheckpointsResponseObject
+#   - ListFineTuningJobEventsResponse
+#   - ListFineTuningJobEventsResponseObject
+#   - ListPaginatedFineTuningJobsResponse
+#   - ListPaginatedFineTuningJobsResponseObject
+#   - WebhookFineTuningJobCancelled
+#   - WebhookFineTuningJobCancelledData
+#   - WebhookFineTuningJobCancelledObject
+#   - WebhookFineTuningJobCancelledType
+#   - WebhookFineTuningJobFailed
+#   - WebhookFineTuningJobFailedData
+#   - WebhookFineTuningJobFailedObject
+#   - WebhookFineTuningJobFailedType
+#   - WebhookFineTuningJobSucceeded
+#   - WebhookFineTuningJobSucceededData
+#   - WebhookFineTuningJobSucceededObject
+#   - WebhookFineTuningJobSucceededType
+
+require "../types"

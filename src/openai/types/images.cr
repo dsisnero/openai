@@ -1,0 +1,122 @@
+# Images Types Reference
+# Auto-generated from OpenAPI spec v2.3.0
+# Generated at: 2025-12-15 19:39:23 UTC
+# DO NOT EDIT - Changes will be overwritten by build.cr
+
+# This file lists types in the images category.
+# All types are defined in ../types.cr
+#
+# Types in this category:
+#   - CodeInterpreterOutputImage
+#   - CodeInterpreterOutputImageType
+#   - ComputerScreenshotImage
+#   - ComputerScreenshotImageType
+#   - CreateImageEditRequest
+#   - CreateImageEditRequestBackground
+#   - CreateImageEditRequestImage
+#   - CreateImageEditRequestInputFidelity
+#   - CreateImageEditRequestModel
+#   - CreateImageEditRequestModelEnum2
+#   - CreateImageEditRequestOutputFormat
+#   - CreateImageEditRequestQuality
+#   - CreateImageEditRequestResponseFormat
+#   - CreateImageEditRequestSize
+#   - CreateImageRequest
+#   - CreateImageRequestBackground
+#   - CreateImageRequestModel
+#   - CreateImageRequestModelEnum2
+#   - CreateImageRequestModeration
+#   - CreateImageRequestOutputFormat
+#   - CreateImageRequestQuality
+#   - CreateImageRequestResponseFormat
+#   - CreateImageRequestSize
+#   - CreateImageRequestStyle
+#   - CreateImageVariationRequest
+#   - CreateImageVariationRequestModel
+#   - CreateImageVariationRequestModelEnum2
+#   - CreateImageVariationRequestResponseFormat
+#   - CreateImageVariationRequestSize
+#   - EvalItemInputImage
+#   - EvalItemInputImageType
+#   - Image
+#   - ImageDetail
+#   - ImageEditCompletedEvent
+#   - ImageEditCompletedEventBackground
+#   - ImageEditCompletedEventOutputFormat
+#   - ImageEditCompletedEventQuality
+#   - ImageEditCompletedEventSize
+#   - ImageEditCompletedEventType
+#   - ImageEditPartialImageEvent
+#   - ImageEditPartialImageEventBackground
+#   - ImageEditPartialImageEventOutputFormat
+#   - ImageEditPartialImageEventQuality
+#   - ImageEditPartialImageEventSize
+#   - ImageEditPartialImageEventType
+#   - ImageEditStreamEvent
+#   - ImageGenCompletedEvent
+#   - ImageGenCompletedEventBackground
+#   - ImageGenCompletedEventOutputFormat
+#   - ImageGenCompletedEventQuality
+#   - ImageGenCompletedEventSize
+#   - ImageGenCompletedEventType
+#   - ImageGenInputUsageDetails
+#   - ImageGenPartialImageEvent
+#   - ImageGenPartialImageEventBackground
+#   - ImageGenPartialImageEventOutputFormat
+#   - ImageGenPartialImageEventQuality
+#   - ImageGenPartialImageEventSize
+#   - ImageGenPartialImageEventType
+#   - ImageGenStreamEvent
+#   - ImageGenTool
+#   - ImageGenToolBackground
+#   - ImageGenToolCall
+#   - ImageGenToolCallResult
+#   - ImageGenToolCallStatus
+#   - ImageGenToolCallType
+#   - ImageGenToolInputFidelity
+#   - ImageGenToolInputImageMask
+#   - ImageGenToolModel
+#   - ImageGenToolModeration
+#   - ImageGenToolOutputFormat
+#   - ImageGenToolQuality
+#   - ImageGenToolSize
+#   - ImageGenToolType
+#   - ImageGenUsage
+#   - ImagesResponse
+#   - ImagesResponseBackground
+#   - ImagesResponseOutputFormat
+#   - ImagesResponseQuality
+#   - ImagesResponseSize
+#   - ImagesUsage
+#   - ImagesUsageInputTokensDetails
+#   - InputImageContent
+#   - InputImageContentFileId
+#   - InputImageContentImageUrl
+#   - InputImageContentParamAutoParam
+#   - InputImageContentParamAutoParamDetail
+#   - InputImageContentParamAutoParamFileId
+#   - InputImageContentParamAutoParamImageUrl
+#   - InputImageContentParamAutoParamType
+#   - InputImageContentType
+#   - ModerationImageURLInput
+#   - ModerationImageURLInputImageUrl
+#   - ModerationImageURLInputType
+#   - PartialImages
+#   - ResponseImageGenCallCompletedEvent
+#   - ResponseImageGenCallCompletedEventType
+#   - ResponseImageGenCallGeneratingEvent
+#   - ResponseImageGenCallGeneratingEventType
+#   - ResponseImageGenCallInProgressEvent
+#   - ResponseImageGenCallInProgressEventType
+#   - ResponseImageGenCallPartialImageEvent
+#   - ResponseImageGenCallPartialImageEventType
+#   - UsageImagesResult
+#   - UsageImagesResultApiKeyId
+#   - UsageImagesResultModel
+#   - UsageImagesResultObject
+#   - UsageImagesResultProjectId
+#   - UsageImagesResultSize
+#   - UsageImagesResultSource
+#   - UsageImagesResultUserId
+
+require "../types"

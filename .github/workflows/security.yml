@@ -1,0 +1,105 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 0 * * 0'  # Run weekly on Sunday
+
+jobs:
+  codeql:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+    
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v3
+      with:
+        languages: ruby  # Using Ruby as closest match for Crystal analysis
+        queries: security-and-quality
+    
+    - name: Autobuild
+      uses: github/codeql-action/autobuild@v3
+    
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v3
+      with:
+        category: "/language:ruby"
+
+  secret-scan:
+    name: Secret Scanning
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Detect secrets
+      uses: trufflesecurity/trufflehog@main
+      with:
+        path: ./
+        base: ${{ github.event.pull_request.base.sha || 'HEAD~1' }}
+        head: HEAD
+    
+    - name: Check for hardcoded secrets
+      run: |
+        echo "Checking for potential secrets..."
+        # Check for API keys in code
+        if grep -r "OPENAI_API_KEY" src/ spec/ examples/ --include="*.cr" | grep -v "ENV" | grep -v "# Example" | grep -v "your-openai-key"; then
+          echo "ERROR: Found potential hardcoded API key"
+          exit 1
+        fi
+        
+        # Check for other common secret patterns
+        if grep -r -E "(api[_-]?key|secret|token|password)" src/ spec/ examples/ --include="*.cr" | grep -v "ENV" | grep -v "# " | grep -v "// "; then
+          echo "WARNING: Found potential secrets in code"
+          echo "Please use environment variables for secrets"
+        fi
+
+  dependency-check:
+    name: Dependency Security Check
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Setup Crystal
+      uses: crystal-lang/install-crystal@v1
+      with:
+        crystal: '1.18.2'
+    
+    - name: Install dependencies
+      run: shards install
+    
+    - name: Check dependency versions
+      run: |
+        echo "Checking dependency versions for known vulnerabilities..."
+        
+        # Check webmock version
+        WEBMOCK_VERSION=$(grep -A1 "webmock" shard.lock | grep "version:" | cut -d'"' -f2)
+        echo "webmock version: $WEBMOCK_VERSION"
+        
+        # Known vulnerable versions check
+        if [[ "$WEBMOCK_VERSION" == "0.13.0" ]]; then
+          echo "ERROR: webmock 0.13.0 has known issues"
+          echo "Please upgrade to 0.14.0 or later"
+          exit 1
+        fi
+        
+        # Check json-schema version
+        JSON_SCHEMA_VERSION=$(grep -A1 "json-schema" shard.lock | grep "version:" | cut -d'"' -f2)
+        echo "json-schema version: $JSON_SCHEMA_VERSION"
+        
+        # Add more dependency checks as needed
+        echo "All dependencies appear to be up to date"

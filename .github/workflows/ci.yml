@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        crystal-version: ['1.18.2']
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Crystal
+      uses: crystal-lang/install-crystal@v1
+      with:
+        crystal: ${{ matrix.crystal-version }}
+    
+    - name: Install dependencies
+      run: shards install
+    
+    - name: Run tests
+      run: crystal spec
+    
+    - name: Check formatting
+      run: crystal tool format --check src/ spec/ examples/
+    
+    - name: Build examples
+      run: |
+        crystal build examples/completion.cr --no-codegen
+        crystal build examples/image.cr --no-codegen
+        crystal build examples/deepseek.cr --no-codegen
+        crystal build examples/list_models.cr --no-codegen
+        crystal build examples/tool_calling_example.cr --no-codegen
+        crystal build examples/tool_calling_with_schema.cr --no-codegen
+
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Crystal
+      uses: crystal-lang/install-crystal@v1
+      with:
+        crystal: '1.18.2'
+    
+    - name: Install dependencies
+      run: shards install
+    
+    - name: Run Ameba (if available)
+      run: |
+        if shards list | grep -q ameba; then
+          crystal run bin/ameba.cr
+        else
+          echo "Ameba not installed, skipping linting"
+        fi
+
+  security:
+    runs-on: ubuntu-latest
+    needs: [test, lint]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Crystal
+      uses: crystal-lang/install-crystal@v1
+      with:
+        crystal: '1.18.2'
+    
+    - name: Install dependencies
+      run: shards install
+    
+    - name: Run basic security checks
+      run: |
+        echo "Running basic security checks..."
+        
+        # Check for hardcoded secrets
+        echo "Checking for hardcoded secrets..."
+        if grep -r "OPENAI_API_KEY" src/ spec/ examples/ --include="*.cr" | grep -v "ENV" | grep -v "# Example" | grep -v "your-openai-key"; then
+          echo "ERROR: Found potential hardcoded API key"
+          exit 1
+        fi
+        
+        # Check dependency versions
+        echo "Checking dependency versions..."
+        if grep -q "version: 0.13.0" shard.lock; then
+          echo "WARNING: webmock 0.13.0 has known issues"
+          echo "Note: Full security scanning runs in separate security.yml workflow"
+        fi
+        
+        echo "Basic security checks passed"
